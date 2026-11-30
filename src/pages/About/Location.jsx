@@ -71,13 +71,13 @@ export default function Location() {
               <div className="location__info-row">
                 <p className="location__info-label">연락처</p>
                 <p className="location__info-value">
-                  인공지능전공 연락처 입력 예정
+                  <a href="tel:02-970-1030">02-970-1030</a>
                 </p>
               </div>
               <div className="location__info-row">
                 <p className="location__info-label">이메일</p>
                 <p className="location__info-value">
-                  인공지능전공 이메일 입력 예정
+                  <a href="mailto:ai@swu.ac.kr">ai@swu.ac.kr</a>
                 </p>
               </div>
             </div>
