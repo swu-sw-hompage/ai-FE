@@ -70,8 +70,18 @@ export default function Faculty() {
                       <Meta icon="email" label="이메일">
                         <a href={`mailto:${professor.email}`}>{professor.email}</a>
                       </Meta>
-                      <Meta icon="degree" label="학위">
-                        {professor.degree}
+                      <Meta icon="degree" label="학위 및 경력">
+                        <ul className="faculty__career">
+                          {professor.career.map((item, index) =>
+                            item ? (
+                              <li key={index}>{item}</li>
+                            ) : (
+                              <li key={index} className="faculty__career-empty">
+                                입력 예정
+                              </li>
+                            ),
+                          )}
+                        </ul>
                       </Meta>
                       <Meta icon="research" label="연구">
                         {professor.research}

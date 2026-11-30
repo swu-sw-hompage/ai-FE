@@ -9,7 +9,7 @@ export default function Footer() {
           <div className="footer__info">
             <strong>서울여자대학교 인공지능전공</strong>
             <p>서울특별시 노원구 화랑로 621 서울여자대학교</p>
-            <p>TEL · FAX · E-mail 입력 예정</p>
+            <p>TEL 02-970-1030 · E-mail ai@swu.ac.kr</p>
           </div>
           <p className="footer__copyright">
             © {new Date().getFullYear()} Seoul Women&apos;s University Major in Artificial Intelligence. All rights

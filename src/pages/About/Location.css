@@ -49,6 +49,17 @@
   color: #000;
 }
 
+.location__info-value a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.location__info-value a:hover,
+.location__info-value a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .location__info-value--accent {
   color: #9e1a20;
 }
