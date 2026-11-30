@@ -65,7 +65,9 @@ export default function Header() {
       <div className="header__inner">
         <Link to="/" className="header__logo">
           <img className="header__logo-full" src={logoFull} alt="서울여자대학교" />
-          <span className="header__logo-major">인공지능전공</span>
+          <span className="header__logo-major">
+            <span className="header__logo-school">AI 융합학부</span> 인공지능전공
+          </span>
         </Link>
 
         <nav className="header__nav">

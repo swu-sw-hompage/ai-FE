@@ -3,6 +3,7 @@ import heroCurriculum from '../../assets/images/brand/hero-curriculum.jpg'
 import ChapterNav from '../../components/common/ChapterNav'
 import { CURRICULUM_SECTIONS } from '../../constants/aboutNav'
 import { COURSES } from '../../data/courses'
+import { HANDBOOK } from '../../constants/handbook'
 import './Courses.css'
 
 const semesterLabel = (semester) => semester.replace(',', '·')
@@ -18,6 +19,21 @@ export default function Courses() {
         <main className="page-layout__main">
           <section className="page-section">
             <h2>학년별 교과목</h2>
+
+            <div className="courses__handbook">
+              <p>
+                <strong>{HANDBOOK.title}</strong>
+                <span>졸업 요건과 교육과정 전체 내용은 학사편람에서 확인할 수 있습니다.</span>
+              </p>
+              <div className="courses__handbook-actions">
+                <a href={HANDBOOK.href} target="_blank" rel="noopener noreferrer">
+                  PDF 보기
+                </a>
+                <a href={HANDBOOK.href} download={HANDBOOK.downloadName}>
+                  다운로드
+                </a>
+              </div>
+            </div>
 
             <table className="courses__table">
               <thead>
