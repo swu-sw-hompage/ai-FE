@@ -43,7 +43,7 @@ jobs:
           cp -a dist/. /usr/share/nginx/html/
           nginx -t
           systemctl reload nginx
-          curl -fsS --max-time 15 http://127.0.0.1/ >/dev/null
+          curl -fsS --max-time 15 --resolve ai.swu.ac.kr:443:127.0.0.1 https://ai.swu.ac.kr/ >/dev/null
           SCRIPT
           )
 
