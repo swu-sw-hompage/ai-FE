@@ -545,3 +545,38 @@
     margin-bottom: 0;
   }
 }
+
+/* 교과과정 로드맵 전체 그림 */
+.roadmap__figure {
+  position: relative;
+  display: block;
+  margin-bottom: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.roadmap__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.roadmap__figure-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-family: var(--font-pretendard);
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .roadmap__figure {
+    margin-bottom: 28px;
+  }
+}
