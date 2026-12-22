@@ -1,6 +1,6 @@
 import PageHero from '../../components/common/PageHero'
 import ChapterNav from '../../components/common/ChapterNav'
-import { FACULTY } from '../../data/faculty'
+import { FACULTY_GROUPS } from '../../data/faculty'
 import heroFaculty from '../../assets/images/brand/hero-faculty-lounge.jpg'
 import './Faculty.css'
 
@@ -38,59 +38,63 @@ export default function Faculty() {
           <section id="faculty-list" className="page-section">
             <h2 className="faculty__page-title">교수진</h2>
 
-            <p className="faculty__group-label">전임교수</p>
-            <div className="faculty__list">
-              {FACULTY.map((professor) => (
-                <article className="faculty__card" key={professor.email}>
-                  <img
-                    className="faculty__photo"
-                    src={professor.photo}
-                    alt={`${professor.name} ${professor.position}`}
-                  />
-                  <div className="faculty__body">
-                    <div className="faculty__head">
-                      <h3>
-                        {professor.name} {professor.position}
-                      </h3>
-                      {professor.homepage && (
-                        <a
-                          className="faculty__homepage"
-                          href={professor.homepage}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          홈페이지
-                          <svg viewBox="0 0 12 12" aria-hidden="true">
-                            <path d="M4 2h6v6M10 2 2.5 9.5" />
-                          </svg>
-                        </a>
-                      )}
-                    </div>
-                    <div className="faculty__meta-row">
-                      <Meta icon="email" label="이메일">
-                        <a href={`mailto:${professor.email}`}>{professor.email}</a>
-                      </Meta>
-                      <Meta icon="degree" label="학위 및 경력">
-                        <ul className="faculty__career">
-                          {professor.career.map((item, index) =>
-                            item ? (
-                              <li key={index}>{item}</li>
-                            ) : (
-                              <li key={index} className="faculty__career-empty">
-                                입력 예정
-                              </li>
-                            ),
+            {FACULTY_GROUPS.map((group) => (
+              <div className="faculty__group" key={group.label}>
+                <p className="faculty__group-label">{group.label}</p>
+                <div className="faculty__list">
+                  {group.members.map((professor) => (
+                    <article className="faculty__card" key={professor.email}>
+                      <img
+                        className="faculty__photo"
+                        src={professor.photo}
+                        alt={`${professor.name} ${professor.position}`}
+                      />
+                      <div className="faculty__body">
+                        <div className="faculty__head">
+                          <h3>
+                            {professor.name} {professor.position}
+                          </h3>
+                          {professor.homepage && (
+                            <a
+                              className="faculty__homepage"
+                              href={professor.homepage}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              홈페이지
+                              <svg viewBox="0 0 12 12" aria-hidden="true">
+                                <path d="M4 2h6v6M10 2 2.5 9.5" />
+                              </svg>
+                            </a>
                           )}
-                        </ul>
-                      </Meta>
-                      <Meta icon="research" label="연구">
-                        {professor.research}
-                      </Meta>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+                        </div>
+                        <div className="faculty__meta-row">
+                          <Meta icon="email" label="이메일">
+                            <a href={`mailto:${professor.email}`}>{professor.email}</a>
+                          </Meta>
+                          <Meta icon="degree" label="학위 및 경력">
+                            <ul className="faculty__career">
+                              {professor.career.map((item, index) =>
+                                item ? (
+                                  <li key={index}>{item}</li>
+                                ) : (
+                                  <li key={index} className="faculty__career-empty">
+                                    입력 예정
+                                  </li>
+                                ),
+                              )}
+                            </ul>
+                          </Meta>
+                          <Meta icon="research" label="연구">
+                            {professor.research}
+                          </Meta>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ))}
           </section>
         </main>
       </div>

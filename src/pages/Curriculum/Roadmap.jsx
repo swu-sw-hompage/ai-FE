@@ -6,6 +6,8 @@ import ChapterNav from '../../components/common/ChapterNav'
 import SegmentTabs from '../../components/common/SegmentTabs'
 import { CURRICULUM_SECTIONS } from '../../constants/aboutNav'
 import { COURSES } from '../../data/courses'
+import roadmapImage from '../../assets/images/content/roadmap.jpg'
+import roadmapImageFull from '../../assets/images/content/roadmap-full.jpg'
 import './Roadmap.css'
 
 // 전공로드맵 그림의 트랙. 두 트랙에 공통인 과목에 해당 트랙 과목을 더해 보여주고, 트랙 과목은 '추천'으로 표시한다.
@@ -189,6 +191,18 @@ export default function Roadmap() {
         <main className="page-layout__main">
           <section className="page-section">
             <h2>전공로드맵</h2>
+
+            {/* 교과과정 로드맵 전체 그림. 누르면 원본 크기로 새 탭에서 열린다(휴대폰에서 확대해 보도록). */}
+            <a
+              className="roadmap__figure"
+              href={roadmapImageFull}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="인공지능전공 교과과정 로드맵 크게 보기"
+            >
+              <img src={roadmapImage} alt="인공지능전공 교과과정 로드맵" />
+              <span className="roadmap__figure-hint">크게 보기</span>
+            </a>
 
             <SegmentTabs
               label="전공로드맵 진로 선택"
